@@ -6,6 +6,7 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import AuthLayout from "../Layout/AuthLayout";
 import Profile from "../Pages/Profile";
+import Details from "../Component/Details";
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ export const router = createBrowserRouter([
         path: "/allGame",
         element: <AllGame></AllGame>,
       },
+      {
+        path:"/allGame/:id",
+        element:<Details></Details>
+      }
     ],
   },
   {
