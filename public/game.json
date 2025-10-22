@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "title": "Player Unknown's Battle Ground: PUBG",
+    "coverPhoto": "https://i.ibb.co/4sRhfwX/pubg.jpg",
+    "category": "FPS",
+    "downloadLink": "https://www.pubgmobile.com/en-US/home.shtml",
+    "description": "PUBG Mobile is a fast-paced battle royale game where players fight for survival, strategy, and victory on dynamic maps.",
+    "ratings": "4.5",
+    "developer": "Krafton"
+  },
+  {
+    "id": "2",
+    "title": "Call of Duty: Mobile",
+    "coverPhoto": "https://i.ibb.co/NK4ML3M/codmobile.jpg",
+    "category": "Action FPS",
+    "downloadLink": "https://www.callofduty.com/mobile",
+    "description": "Call of Duty: Mobile delivers console-quality graphics, thrilling multiplayer, and iconic maps and modes in the palm of your hand.",
+    "ratings": "4.7",
+    "developer": "Activision"
+  },
+  {
+    "id": "3",
+    "title": "Garena Free Fire",
+    "coverPhoto": "https://i.ibb.co/8gf7VkM/freefire.jpg",
+    "category": "Battle Royale",
+    "downloadLink": "https://ff.garena.com/",
+    "description": "Free Fire is a mobile survival shooter game where 50 players parachute onto a remote island to fight for survival and victory.",
+    "ratings": "4.3",
+    "developer": "Garena"
+  }
+]

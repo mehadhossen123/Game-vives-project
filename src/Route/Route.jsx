@@ -1,0 +1,47 @@
+import { createBrowserRouter } from "react-router";
+import HomeLayout from "../Layout/HomeLayout";
+import Home from "../Pages/Home";
+import AllGame from "../Pages/AllGame";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
+import AuthLayout from "../Layout/AuthLayout";
+import Profile from "../Pages/Profile";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <HomeLayout></HomeLayout>,
+    children: [
+      {
+        path: "",
+        element: <Home></Home>,
+      },
+      {
+        path: "/allGame",
+        element: <AllGame></AllGame>,
+      },
+    ],
+  },
+  {
+    path: "auth",
+    element: <AuthLayout></AuthLayout>,
+    children: [
+      {
+        path: "/auth/login",
+        element: <Login></Login>,
+      },
+      {
+        path: "/auth/register",
+        element: <Register></Register>,
+      },
+      {
+        path:"/auth/Profile",
+        element:<Profile></Profile>
+      }
+    ],
+  },
+  {
+    path:"/*",
+    element:<h2>Error 404 not found</h2>
+  }
+]);
