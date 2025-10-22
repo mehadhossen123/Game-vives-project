@@ -37,18 +37,34 @@ const handleLogIn=(e)=>{
           <Navbar></Navbar>
         </header>
         <div className=" bg-gradient-to-br from-green-400 via-blue-500 to-purple-600 flex justify-center items-center min-h-screen">
-          <form onSubmit={handleLogIn} className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+          <form
+            onSubmit={handleLogIn}
+            className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4"
+          >
             <p className=" text-3xl text-center  bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
               Login
             </p>
 
             <label className="label">Email</label>
-            <input name='email' type="email" className="input" placeholder="Email" />
+            <input
+              name="email"
+              type="email"
+              className="input"
+              placeholder="Email"
+            />
 
             <label className="label">Password</label>
-            <input name='password' type="password" className="input" placeholder="Password" />
+            <input
+              name="password"
+              type="password"
+              className="input"
+              placeholder="Password"
+            />
 
-            <button type='submit' className="btn btn-neutral mt-4">Login</button>
+            <button type='submit' className="px-6 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-cyan-400 hover:to-blue-600 transition-all duration-300">
+              Login
+            </button>
+
             <p>
               New here ? pleaser{" "}
               <Link className="text-blue-500" to="/auth/register">

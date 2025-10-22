@@ -6,20 +6,17 @@ import Footer from '../Component/Footer';
 
 const HomeLayout = () => {
     return (
-      <div>
+      <div className="flex flex-col min-h-screen">
         <header>
-          <Navbar></Navbar>
-          <div className='w-11/12 mx-auto'>
-          
-          </div>
+          <Navbar />
         </header>
 
-        <main>
-          <Outlet></Outlet>
+        <main className="flex-1">
+          <Outlet />
         </main>
 
         <footer>
-          <Footer></Footer>
+          <Footer />
         </footer>
       </div>
     );

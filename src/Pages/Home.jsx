@@ -1,6 +1,7 @@
 import React from 'react';
 import Banner from '../Component/Banner';
 import Marquee from "react-fast-marquee";
+import PopularGames from '../Component/PopularGames';
 
 const Home = () => {
     return (
@@ -14,7 +15,8 @@ const Home = () => {
           <Banner></Banner>
         </div>
         <div>
-          
+          <PopularGames> </PopularGames>
+
         </div>
       </div>
     );

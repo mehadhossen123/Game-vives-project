@@ -6,6 +6,8 @@ import { auth } from '../Firebase/firebase.init';
 
 const AuthProvider = ({children}) => {
     const [user,setUser]=useState(null)
+    const [game,setGame]=useState(null)
+    console.log(game)
 
 
  const updateUser=(userData)=>{
@@ -14,7 +16,13 @@ const AuthProvider = ({children}) => {
 
 
 
-
+// Load data form public folder 
+useEffect(()=>{
+     fetch("/game.json").then(res=>res.json()).then(response=>{
+        setGame(response)
+    })
+     
+},[])
 
 
 
@@ -67,6 +75,7 @@ console.log(user);
    logIn,
    sigOut,
    updateUser,
+   game,
  };
 
 
