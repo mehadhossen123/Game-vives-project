@@ -32,7 +32,7 @@
   {
     "id": "4",
     "title": "Genshin Impact",
-    "coverPhoto": "https://i.ibb.co/SdvhD5D/genshin.jpg",
+    "coverPhoto": "https://i.ibb.co.com/xqRPJpHG/download-1.jpg",
     "category": "Adventure RPG",
     "downloadLink": "https://genshin.hoyoverse.com/",
     "description": "Genshin Impact is an open-world action RPG featuring elemental combat and exploration in a fantasy world called Teyvat.",
@@ -42,7 +42,7 @@
   {
     "id": "5",
     "title": "Clash of Clans",
-    "coverPhoto": "https://i.ibb.co/GxQDTjR/clashofclans.jpg",
+    "coverPhoto": "https://i.pinimg.com/736x/2c/cb/0d/2ccb0dd1fc17b4e476915c5760b5333a.jpg",
     "category": "Strategy",
     "downloadLink": "https://supercell.com/en/games/clashofclans/",
     "description": "Build your village, train your army, and battle with millions of players in this epic strategy game.",
@@ -52,7 +52,7 @@
   {
     "id": "6",
     "title": "Among Us",
-    "coverPhoto": "https://i.ibb.co/jk0D4KY/amongus.jpg",
+    "coverPhoto": "https://i.pinimg.com/1200x/27/ae/69/27ae691289ee6b358bdbfeff44e9bc5b.jpg",
     "category": "Party / Mystery",
     "downloadLink": "https://innersloth.com/gameAmongUs.php",
     "description": "Among Us is a social deduction game where crewmates work together while impostors try to sabotage the mission.",
@@ -62,7 +62,7 @@
   {
     "id": "7",
     "title": "Asphalt 9: Legends",
-    "coverPhoto": "https://i.ibb.co/p0Y3D7s/asphalt9.jpg",
+    "coverPhoto": "https://i.pinimg.com/1200x/36/b3/12/36b31238b2f7cdad9ed1fb593c4ad0b6.jpg",
     "category": "Racing",
     "downloadLink": "https://asphaltlegends.com/",
     "description": "Asphalt 9: Legends brings high-speed racing with real cars, breathtaking tracks, and intense competition.",
@@ -72,7 +72,7 @@
   {
     "id": "8",
     "title": "Minecraft",
-    "coverPhoto": "https://i.ibb.co/tBcsCC2/minecraft.jpg",
+    "coverPhoto": "https://i.pinimg.com/1200x/02/8d/b9/028db91f448f42890439403aeca89d5a.jpg",
     "category": "Sandbox / Survival",
     "downloadLink": "https://www.minecraft.net/en-us",
     "description": "Minecraft lets players build, explore, and survive in a blocky, procedurally-generated 3D world.",
@@ -82,7 +82,7 @@
   {
     "id": "9",
     "title": "Valorant",
-    "coverPhoto": "https://i.ibb.co/VmrdLrx/valorant.jpg",
+    "coverPhoto": "https://i.pinimg.com/1200x/29/bc/1b/29bc1b0a474dc82a57685d02a56c9bdb.jpg",
     "category": "Tactical Shooter",
     "downloadLink": "https://playvalorant.com/",
     "description": "Valorant is a team-based tactical FPS that combines precise shooting with hero abilities for strategic gameplay.",
