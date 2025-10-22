@@ -1,11 +1,12 @@
 import React, { use } from 'react';
 import Navbar from '../Component/Navbar';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthContext';
 import { toast } from 'react-toastify';
 
 const Login = () => {
   const {logIn}=use(AuthContext)
+  const navigate=useNavigate();
 
 
 const handleLogIn=(e)=>{
@@ -18,6 +19,8 @@ const handleLogIn=(e)=>{
   logIn(email,password)
   .then(result=>{
     console.log(result.user);
+    navigate("/")
+    
     e.target.reset()
     
     toast.success("login successfully")

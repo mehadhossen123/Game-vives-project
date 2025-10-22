@@ -82,12 +82,16 @@ const Navbar = () => {
             <ul className="menu menu-horizontal px-1">{links}</ul>
           </div>
           {user && (
-            <div className="navbar-end">
-              <img onClick={()=>navigate("/auth/profile")}
-                className="h-[50px] w-[50px] rounded-full"
-                src={user?.photoURL}
-                alt=""
-              />
+            <div className="navbar-end ">
+              <div>
+                <img
+                  onClick={() => navigate("/auth/profile")}
+                  className="h-[50px] w-[50px] rounded-full"
+                  src={user?.photoURL}
+                  alt=""
+                />
+                <p>{user?.displayName}</p>
+              </div>
             </div>
           )}
         </div>

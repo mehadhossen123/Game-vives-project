@@ -1,26 +1,64 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Provider/AuthContext';
 import Navbar from '../Component/Navbar';
+import { toast } from 'react-toastify';
 
 const Profile = () => {
     const { updateUser  ,setUser} = use(AuthContext);
+    const handleUpdateProfile =(e)=>{
+        e.preventDefault()
+        const name=e.target.name.value;
+        const photo=e.target.photo.value;
+        
+        updateUser({
+            displayName:name,
+            photoURL:photo
+        }).then(()=>{
+            setUser(current=>({...current,displayName:name,photoURL:photo}))
+            e.target.reset()
+            toast.success("Update profile successfully ")
+        }).catch(()=>{})
+        
+        
+    }
     return (
       <div>
-
         <header>
-            <Navbar></Navbar>
+          <Navbar></Navbar>
         </header>
-        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-          <legend className="fieldset-legend">Login</legend>
+        <form
+          onSubmit={handleUpdateProfile}
+          className="flex justify-center items-center min-h-screen"
+        >
+          <div className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 ">
+            <p className="text-2xl text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-pink-500 to-red-500">
+              Update your profile
+            </p>
 
-          <label className="label">Email</label>
-          <input type="email" className="input" placeholder="Email" />
+            <label className="label">Name</label>
+            <input
+              type="text"
+              name="name"
+              className="input"
+              placeholder="Enter your name.."
+            />
 
-          <label className="label">Password</label>
-          <input type="password" className="input" placeholder="Password" />
+            <label className="label">Photo URL</label>
+            <input
+              type="text"
+              name="photo"
+              className="input"
+              placeholder="Enter your photo url"
+            />
 
-          <button className="btn btn-neutral mt-4">Login</button>
-        </fieldset>
+            <button
+              type="submit"
+              className="px-6  py-2 text-xl cursor-pointer font-bold text-white rounded-lg bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 hover:from-pink-500 hover:to-purple-500 transition-all duration-300"
+            >
+              Update
+            </button>
+          </div>
+        </form>
       </div>
     );
 };
