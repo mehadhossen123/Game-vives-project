@@ -7,6 +7,7 @@ import Register from "../Pages/Register";
 import AuthLayout from "../Layout/AuthLayout";
 import Profile from "../Pages/Profile";
 import Details from "../Component/Details";
+import PrivateRoute from "../privateroute/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -16,16 +17,19 @@ export const router = createBrowserRouter([
       {
         path: "",
         element: <Home></Home>,
-        
       },
       {
         path: "/allGame",
         element: <AllGame></AllGame>,
       },
       {
-        path:"/allGame/:id",
-        element:<Details></Details>
-      }
+        path: "/allGame/:id",
+        element: (
+          <PrivateRoute>
+            <Details></Details>
+          </PrivateRoute>
+        ),
+      },
     ],
   },
   {
@@ -41,13 +45,13 @@ export const router = createBrowserRouter([
         element: <Register></Register>,
       },
       {
-        path:"/auth/Profile",
-        element:<Profile></Profile>
-      }
+        path: "/auth/Profile",
+        element: <Profile></Profile>,
+      },
     ],
   },
   {
-    path:"/*",
-    element:<h2>Error 404 not found</h2>
-  }
+    path: "/*",
+    element: <h2>Error 404 not found</h2>,
+  },
 ]);

@@ -7,10 +7,12 @@ import { auth } from '../Firebase/firebase.init';
 const AuthProvider = ({children}) => {
     const [user,setUser]=useState(null)
     const [game,setGame]=useState(null)
+    const [loading,setLoading]=useState(true)
     console.log(game)
 
 
  const updateUser=(userData)=>{
+    setLoading(false)
     return updateProfile (auth.currentUser,userData)
  }
 
@@ -19,7 +21,9 @@ const AuthProvider = ({children}) => {
 // Load data form public folder 
 useEffect(()=>{
      fetch("/game.json").then(res=>res.json()).then(response=>{
+
         setGame(response)
+        setLoading(false)
     })
      
 },[])
@@ -35,12 +39,15 @@ useEffect(()=>{
 
 
     const userRegister=(email,password)=>{
+        setLoading(false)
         return createUserWithEmailAndPassword (auth,email,password)
     }
     const logIn=(email,password)=>{
+        setLoading(false)
         return signInWithEmailAndPassword(auth,email,password)
     }
     const sigOut=()=>{
+        setLoading(false)
         return signOut(auth)
     }
 
@@ -51,6 +58,7 @@ useEffect(()=>{
 useEffect(()=>{
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
+      setLoading(false)
     });
 
     return ()=>{
@@ -58,7 +66,7 @@ useEffect(()=>{
     }
 },[])
 
-console.log(user);
+
 
 
 
@@ -76,6 +84,7 @@ console.log(user);
    sigOut,
    updateUser,
    game,
+   loading,
  };
 
 

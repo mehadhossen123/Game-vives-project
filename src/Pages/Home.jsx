@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { use, } from 'react';
 import Banner from '../Component/Banner';
 import Marquee from "react-fast-marquee";
 import PopularGames from '../Component/PopularGames';
+import { AuthContext } from '../Provider/AuthContext';
+import Loading from '../Component/Loading';
 
 const Home = () => {
+  const {loading}=use(AuthContext)
+
+  if(loading){
+    return <Loading></Loading>
+  }
     return (
       <div className="w-11/12 mx-auto gap-5">
         <Marquee className='gap-5'>
