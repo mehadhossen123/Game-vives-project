@@ -8,7 +8,7 @@ const PopularCard = ({ data }) => {
     return <p>Loading popular games...</p>;
 
   return (
-    <div className="grid grid-cols-3 gap-6  mx-auto my-10">
+    <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6  mx-auto my-10">
       {data?.map((singleGame) => (
         <div
           key={singleGame.id}

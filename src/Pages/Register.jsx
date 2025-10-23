@@ -98,7 +98,7 @@ const handleRegister=(e)=>{
                          />
                          <span
                            onClick={() => setPass(!pass)}
-                           className="absolute right-5 top-3"
+                           className="absolute right-5 top-3" 
                          >
                            {pass ? <FaRegEyeSlash /> : <FaRegEye />}
                          </span>

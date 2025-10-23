@@ -4,6 +4,7 @@ import Marquee from "react-fast-marquee";
 import PopularGames from '../Component/PopularGames';
 import { AuthContext } from '../Provider/AuthContext';
 import Loading from '../Component/Loading';
+import NewsLetter from '../Component/NewsLetter';
 
 const Home = () => {
   const {loading}=use(AuthContext)
@@ -23,6 +24,7 @@ const Home = () => {
         </div>
         <div>
           <PopularGames> </PopularGames>
+          <NewsLetter></NewsLetter>
 
         </div>
       </div>

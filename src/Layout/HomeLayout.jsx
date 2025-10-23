@@ -21,7 +21,7 @@ const HomeLayout = () => {
           <Outlet />
         </main>
 
-        <footer>
+        <footer className=''>
           <Footer />
         </footer>
       </div>

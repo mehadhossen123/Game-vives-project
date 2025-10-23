@@ -8,6 +8,8 @@ import AuthLayout from "../Layout/AuthLayout";
 import Profile from "../Pages/Profile";
 import Details from "../Component/Details";
 import PrivateRoute from "../privateroute/PrivateRoute";
+import ResetPassword from "../Component/ResetPassword";
+import Error from "../Component/Error";
 
 export const router = createBrowserRouter([
   {
@@ -48,10 +50,14 @@ export const router = createBrowserRouter([
         path: "/auth/Profile",
         element: <Profile></Profile>,
       },
+      {
+        path:"/auth/forgetPassword",
+        element:<ResetPassword></ResetPassword>
+      }
     ],
   },
   {
     path: "/*",
-    element: <h2>Error 404 not found</h2>,
+    element: <Error></Error>,
   },
 ]);

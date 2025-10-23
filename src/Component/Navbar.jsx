@@ -76,7 +76,16 @@ const Navbar = () => {
               </ul>
             </div>
 
-            <img className="w-[100px] h-[50px]" src={logo1} alt="" />
+            <div className="flex items-center">
+              <img
+                className="w-[100px] h-[50px]"
+                src={"https://img.icons8.com/?size=96&id=68368&format=png"}
+                alt=""
+              />
+              <h1 class="text-4xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
+                GameVerse
+              </h1>
+            </div>
           </div>
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">{links}</ul>

@@ -3,15 +3,16 @@ import Navbar from '../Component/Navbar';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthContext';
 import { toast } from 'react-toastify';
-import { useRef } from 'react';
+
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 
 const Login = () => {
-  const { logIn, signWithGoogle, setUser, resetPassword } = use(AuthContext);
+  const { logIn, signWithGoogle, setUser, } = use(AuthContext);
   const location=useLocation()
   //  console.log(location)
   const navigate=useNavigate();
-  const emailRef=useRef(null)
+  const navigate1=useNavigate();
+ 
   const [pass, setPass]=useState(true)
 
 
@@ -44,19 +45,7 @@ const signInWithGoogle = () => {
      navigate(`${location.state ? location.state : "/"}`);
   }).catch(()=>{})
 };
-// handle reset password function here 
-const handleResetPassword=()=>{
-  const email=emailRef.current.value
- 
-  
 
-  resetPassword(email).then(()=>{
-    toast.success("please check your email")
-  }).catch((e)=>{
-    toast.error(e.message)
-  })
-
-}
 
 
     return (
@@ -75,7 +64,7 @@ const handleResetPassword=()=>{
 
             <label className="label">Email</label>
             <input
-              ref={emailRef}
+              // ref={emailRef}
               name="email"
               type="email"
               className="input"
@@ -99,7 +88,10 @@ const handleResetPassword=()=>{
             </div>
             <p
               type="button"
-              onClick={handleResetPassword}
+              onClick={()=>{
+              
+                navigate1("/auth/forgetPassword");
+              }}
               className="my-2 cursor-pointer hover:underline hover:text-blue-400"
             >
               Forget Password?

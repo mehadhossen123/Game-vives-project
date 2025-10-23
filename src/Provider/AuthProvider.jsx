@@ -1,105 +1,97 @@
-import React, { useEffect, useState } from 'react';
-import { AuthContext } from './AuthContext';
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut ,updateProfile} from 'firebase/auth';
-import { auth } from '../Firebase/firebase.init';
+import React, { useEffect, useState } from "react";
+import { AuthContext } from "./AuthContext";
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../Firebase/firebase.init";
+
+const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [game, setGame] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  
+  const updateUser = (userData) => {
+    setLoading(true);
+    return updateProfile(auth.currentUser, userData);
+  };
 
 
-const AuthProvider = ({children}) => {
-    const [user,setUser]=useState(null)
-    const [game,setGame]=useState(null)
-    const [loading,setLoading]=useState(true)
-    console.log(game)
+  useEffect(() => {
+    fetch("/game.json")
+      .then((res) => res.json())
+      .then((response) => {
+        setGame(response);
+      });
+  }, []);
 
+  
+  const userRegister = (email, password) => {
+    setLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
 
- const updateUser=(userData)=>{
-    setLoading(true)
-    return updateProfile (auth.currentUser,userData)
- }
+  
+  const logIn = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password);
+  };
 
+  
+  const sigOut = () => {
+    setLoading(true);
+    return signOut(auth);
+  };
 
+  
+  const signWithGoogle = () => {
+    const googleProvider = new GoogleAuthProvider();
+    return signInWithPopup(auth, googleProvider);
+  };
 
-// Load data form public folder 
-useEffect(()=>{
-     fetch("/game.json").then(res=>res.json()).then(response=>{
+  
+  const resetPassword = (email) => {
+    return sendPasswordResetEmail(auth, email);
+  };
 
-        setGame(response)
-        
-        
-    })
-     
-},[])
-
-
-
-
-
-
-
-
-
-
-
-    const userRegister=(email,password)=>{
-        setLoading(true)
-        return createUserWithEmailAndPassword (auth,email,password)
-    }
-    const logIn=(email,password)=>{
-        setLoading(true)
-        return signInWithEmailAndPassword(auth,email,password)
-    }
-    const sigOut=()=>{
-        setLoading(true)
-        return signOut(auth);
-    }
-
-
-
-
-
-useEffect(()=>{
+  
+  useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
-      setLoading(false)
+      setLoading(false);
     });
 
-    return ()=>{
-        unsubscribe ();
-    }
-},[])
+    return () => {
+      unsubscribe();
+    };
+  }, []);
 
-const signWithGoogle=()=>{
-    const googleProvider =new GoogleAuthProvider()
-    return signInWithPopup(auth, googleProvider);
-}
+  
+  const userInfo = {
+    userRegister,
+    user,
+    setUser,
+    logIn,
+    sigOut,
+    updateUser,
+    game,
+    loading,
+    setLoading,
+    signWithGoogle,
+    resetPassword,
+  };
 
-
-
-const resetPassword=(email)=>{
-     return sendPasswordResetEmail(auth,email)
-}
-
-
-
-
-
- const userInfo = {
-   userRegister,
-   user,
-   setUser,
-   logIn,
-   sigOut,
-   updateUser,
-   game,
-   loading,
-   signWithGoogle,
-   resetPassword,
- };
-
-
-    return <AuthContext value={userInfo}>
-        {children}
-    </AuthContext>      
-    
+  
+  return (
+    <AuthContext.Provider value={userInfo}>{children}</AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;
