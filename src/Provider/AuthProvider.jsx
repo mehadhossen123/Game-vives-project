@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut ,updateProfile} from 'firebase/auth';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut ,updateProfile} from 'firebase/auth';
 import { auth } from '../Firebase/firebase.init';
 
 
@@ -12,7 +12,7 @@ const AuthProvider = ({children}) => {
 
 
  const updateUser=(userData)=>{
-    setLoading(false)
+    setLoading(true)
     return updateProfile (auth.currentUser,userData)
  }
 
@@ -23,7 +23,8 @@ useEffect(()=>{
      fetch("/game.json").then(res=>res.json()).then(response=>{
 
         setGame(response)
-        setLoading(false)
+        
+        
     })
      
 },[])
@@ -39,16 +40,16 @@ useEffect(()=>{
 
 
     const userRegister=(email,password)=>{
-        setLoading(false)
+        setLoading(true)
         return createUserWithEmailAndPassword (auth,email,password)
     }
     const logIn=(email,password)=>{
-        setLoading(false)
+        setLoading(true)
         return signInWithEmailAndPassword(auth,email,password)
     }
     const sigOut=()=>{
-        setLoading(false)
-        return signOut(auth)
+        setLoading(true)
+        return signOut(auth);
     }
 
 
@@ -66,11 +67,16 @@ useEffect(()=>{
     }
 },[])
 
+const signWithGoogle=()=>{
+    const googleProvider =new GoogleAuthProvider()
+    return signInWithPopup(auth, googleProvider);
+}
 
 
 
-
-
+const resetPassword=(email)=>{
+     return sendPasswordResetEmail(auth,email)
+}
 
 
 
@@ -85,6 +91,8 @@ useEffect(()=>{
    updateUser,
    game,
    loading,
+   signWithGoogle,
+   resetPassword,
  };
 
 

@@ -1,18 +1,26 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Provider/AuthContext';
 import { RiPictureInPictureLine } from 'react-icons/ri';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
+import Loading from '../Component/Loading';
 
 const PrivateRoute = ({children}) => {
     const {user,loading}=use(AuthContext)
+    // console.log(user,loading);
+    const location=useLocation()
+     console.log(location)
+    
     if(loading){
-        return <h1>Loading ....</h1>
+        return <Loading></Loading>
     }
-    if(user){
+
+
+
+    if(user&&user?.email){
         return children
     }
 
-    return <Navigate to="/auth/login"></Navigate>
+    return <Navigate state={location.pathname} to="/auth/login"></Navigate>;
 };
 
 export default PrivateRoute;

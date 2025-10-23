@@ -3,10 +3,12 @@ import Navbar from '../Component/Navbar';
 import { Link,  } from 'react-router';
 import { AuthContext } from '../Provider/AuthContext';
 import { toast } from 'react-toastify';
+import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 
 const Register = () => {
 const { userRegister, user, setUser, updateUser } = use(AuthContext);
 const [emialError,setEmailError]=useState("")
+const [pass,setPass]=useState(true)
 console.log(user)
 // console.log(userRegister);
 
@@ -87,12 +89,22 @@ const handleRegister=(e)=>{
             {/* password */}
 
             <label className="label">Password</label>
-            <input
-              type="password"
-              className="input"
-              name="password"
-              placeholder="Enter your Password"
-            />
+            <div className="relative">
+                         <input
+                           name="password"
+                           type={pass ? "password" : "text"}
+                           className="input"
+                           placeholder="Password"
+                         />
+                         <span
+                           onClick={() => setPass(!pass)}
+                           className="absolute right-5 top-3"
+                         >
+                           {pass ? <FaRegEyeSlash /> : <FaRegEye />}
+                         </span>
+                       </div>
+
+
             <p className='text-red-700'>{emialError}</p>
 
             <button type='submit' className="btn btn-neutral mt-4">Register</button>
