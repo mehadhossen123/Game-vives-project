@@ -4,7 +4,7 @@
 GameHub হলো একটি গেম কালেকশন ওয়েব অ্যাপ, যেখানে ইউজাররা গেম দেখতে, লিডারবোর্ডে যোগ দিতে ও প্রোফাইল তৈরি করতে পারে।
 
 ## 🌐 Live URL
-🔗 [https://gamehub.vercel.app](https://gamehub.vercel.app)
+🔗 https://bucolic-licorice-01be48.netlify.app/auth/login
 
 ## 🚀 Key Features
 - 🔐 Firebase Authentication (Email & Google Login)
