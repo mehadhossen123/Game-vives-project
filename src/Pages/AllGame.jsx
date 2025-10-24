@@ -1,4 +1,4 @@
-import React, { use } from 'react';
+import React, { use, useEffect } from 'react';
 import Navbar from '../Component/Navbar';
 import { AuthContext } from '../Provider/AuthContext';
 import { CiStar } from 'react-icons/ci';
@@ -6,6 +6,10 @@ import { Navigate, useNavigate } from 'react-router';
 import { TbListDetails } from "react-icons/tb";
 
 const AllGame = () => {
+  useEffect(() => {
+    document.title = "allGame";
+  }, []);
+
 
 
 

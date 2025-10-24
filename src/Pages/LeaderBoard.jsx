@@ -1,11 +1,18 @@
 "use client";
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { AuthContext } from "../Provider/AuthContext";
 import { motion } from "motion/react";
 import { useNavigate,  } from "react-router";
 import Loading from "../Component/Loading";
 
 const LeaderBoard = () => {
+useEffect(() => {
+  document.title = "Dashboard";
+}, []);
+
+
+
+
   const { user, game, loading, currentGame } = useContext(AuthContext);
   const navigate = useNavigate();
 

@@ -1,4 +1,4 @@
-import React, { use, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import Navbar from '../Component/Navbar';
 import { Link, Navigate, useNavigate,  } from 'react-router';
 import { AuthContext } from '../Provider/AuthContext';
@@ -9,6 +9,11 @@ import { motion } from 'motion/react';
 motion
 
 const Register = () => {
+
+useEffect(() => {
+  document.title = "Register";
+}, []);
+
 const { userRegister, user, setUser,setLoading, loading,updateUser } = use(AuthContext);
 const [emialError,setEmailError]=useState("")
 const [pass,setPass]=useState(true)
@@ -48,7 +53,7 @@ if(!passReg.test(password)){
       navigate("/")
       
     }).catch(()=>{})
-    setUser(result.user)
+    // setUser(result.user)
     toast.success("Register successfully")
     form.reset()
   }).catch(error=>{

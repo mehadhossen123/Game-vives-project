@@ -3,10 +3,12 @@ import Navbar from './Navbar';
 import { AuthContext } from '../Provider/AuthContext';
 import { useRef } from 'react';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
 
 const ResetPassword = () => {
   const { user, resetPassword,setLoading } = use(AuthContext);
   const emailRef=useRef(null)
+  const navigate=useNavigate()
   //   handleresetpassword function here
 
   const handleResetPassword = () => {
@@ -15,6 +17,7 @@ const ResetPassword = () => {
        
         toast.success("please check email to reset your password")
         setLoading(false)
+        navigate("/auth/login")
     }).catch(()=>{
 
     })

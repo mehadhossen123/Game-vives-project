@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Navbar from "../Component/Navbar";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthContext";
@@ -8,6 +8,11 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import Loading from "../Component/Loading";
 
 const Login = () => {
+
+useEffect(() => {
+  document.title = "Login";
+}, []);
+
   const { logIn, signWithGoogle, setUser, loading, setLoading } =
     useContext(AuthContext);
   const location = useLocation();
@@ -53,6 +58,7 @@ const Login = () => {
       .catch((err) => {
         toast.error(err.message || "Google login failed");
         setLoading(false);
+        setUser(err.user)
       });
   };
 

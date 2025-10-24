@@ -99,7 +99,7 @@ const Navbar = () => {
                   className="h-[50px] w-[50px] rounded-full"
                   src={
                     user?.photoURL
-                      ? user.photoURL
+                      ? user?.photoURL
                       : "https://img.icons8.com/?size=96&id=13042&format=png"
                   }
                   alt=""
