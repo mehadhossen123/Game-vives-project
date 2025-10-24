@@ -10,6 +10,7 @@ import Details from "../Component/Details";
 import PrivateRoute from "../privateroute/PrivateRoute";
 import ResetPassword from "../Component/ResetPassword";
 import Error from "../Component/Error";
+import LeaderBoard from "../Pages/LeaderBoard";
 
 export const router = createBrowserRouter([
   {
@@ -32,6 +33,12 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+      {
+        path:"/leaderBoard",
+        element:<PrivateRoute>
+          <LeaderBoard></LeaderBoard>
+        </PrivateRoute>
+      }
     ],
   },
   {

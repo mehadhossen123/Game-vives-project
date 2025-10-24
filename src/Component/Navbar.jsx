@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 
-import logo1 from '../assets/mehedi.png'
+
 import { AuthContext } from '../Provider/AuthContext';
 import { toast } from 'react-toastify';
 
@@ -22,15 +22,16 @@ const Navbar = () => {
     <li><NavLink to="/" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>Home</NavLink></li>
     <li><NavLink to="/allGame" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>All games</NavLink></li>
      
-   
+   <li><NavLink to="/leaderBoard" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>Dashboard</NavLink></li>
       
-     {user? <button onClick={handleLogOut}>Logout</button>:
+     {user? <li><button onClick={handleLogOut}>Logout</button></li>:
        <>
        <li><NavLink to="/auth/login" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>Login</NavLink></li>
     
      
         
     <li><NavLink to="/auth/register" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>Register</NavLink></li>
+    
        </>
 
      }
@@ -66,7 +67,7 @@ const Navbar = () => {
                     strokeWidth="2"
                     d="M4 6h16M4 12h8m-8 6h16"
                   />{" "}
-                </svg>
+            </svg>
               </div>
               <ul
                 tabIndex="-1"
@@ -78,11 +79,11 @@ const Navbar = () => {
 
             <div className="flex items-center">
               <img
-                className="w-[100px] h-[50px]"
+                className="w-[100px] lg:block hidden h-[50px]"
                 src={"https://img.icons8.com/?size=96&id=68368&format=png"}
                 alt=""
               />
-              <h1 class="text-4xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
+              <h1 class="text-4xl  font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
                 GameVerse
               </h1>
             </div>

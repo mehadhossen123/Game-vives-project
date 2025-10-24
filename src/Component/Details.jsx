@@ -1,16 +1,19 @@
-import React, { use } from 'react';
+import React, { use, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { AuthContext } from '../Provider/AuthContext';
 import { CiStar } from 'react-icons/ci';
+import { TfiControlBackward } from "react-icons/tfi";
+import { FaCloudDownloadAlt } from "react-icons/fa";
 
 
 const Details = () => {
     const {id}=useParams()
-    const {game}=use(AuthContext)
+    const { game } = use(AuthContext);
     const findGame=game?.find(games=>games.id==id)
+   
     const navigate=useNavigate()
     // console.log(findGame);
-    
+   
     return (
       <div>
         <div className="w-11/12 mx-auto my-10 grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -53,14 +56,22 @@ const Details = () => {
                 target="_blank"
                 className="inline-block w-full text-center px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold rounded-lg shadow-lg hover:from-purple-600 hover:to-indigo-600 transition-all duration-300"
               >
+                <FaCloudDownloadAlt className='relative top-7 left-40 text-3xl'/>
                 Download / Play
               </a>
-              <button
-                onClick={() => navigate(-1)}
-                className="mt-4 w-full px-6 py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 hover:from-purple-500 hover:to-pink-500 shadow-lg hover:shadow-2xl transition-all duration-300"
-              >
-                 Go Back
-              </button>
+              <div className="flex justify-center mt-4">
+                <button
+                  onClick={() => navigate(-1)}
+                  className="w-full px-6 py-3 rounded-lg text-white font-semibold 
+               bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 
+               hover:from-purple-500 hover:to-pink-500 
+               shadow-lg hover:shadow-2xl transition-all duration-300 
+               flex items-center justify-center gap-2"
+                >
+                  <TfiControlBackward className="text-2xl" />
+                  Go Back
+                </button>
+              </div>
             </div>
           </div>
         </div>

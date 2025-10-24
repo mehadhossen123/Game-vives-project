@@ -4,6 +4,8 @@ import Navbar from "../Component/Navbar";
 import { toast } from "react-toastify";
 import Loading from "../Component/Loading";
 import { useNavigate } from "react-router";
+import { motion } from "motion/react";
+motion
 
 const Profile = () => {
   const { updateUser, setLoading, loading, setUser } = useContext(AuthContext);
@@ -40,19 +42,32 @@ const Profile = () => {
         setLoading(false);
         navigate("/"); // redirect to home
       })
-      .catch((err) => {
-        console.error(err);
+      .catch(() => {
+        
         toast.error("Failed to update profile");
         setLoading(false);
       });
   };
 
   return (
-    <div>
+    <motion.div
+      initial={{
+        background: "linear-gradient(135deg, #00ff99, #00ccff)",
+        opacity: 0,
+      }}
+      whileInView={{
+        background: "linear-gradient(135deg, #ff0077, #ffcc00)",
+        opacity: 1,
+      }}
+      transition={{ duration: 1.2, ease: "easeInOut" }}
+    >
       <header>
         <Navbar />
       </header>
-      <form
+      <motion.form
+        initial={{ opacity: 0, x: 400 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5, edgeMode: "easier" }}
         onSubmit={handleUpdateProfile}
         className="flex justify-center items-center min-h-screen"
       >
@@ -84,8 +99,8 @@ const Profile = () => {
             Update
           </button>
         </div>
-      </form>
-    </div>
+      </motion.form>
+    </motion.div>
   );
 };
 

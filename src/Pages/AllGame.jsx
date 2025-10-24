@@ -2,15 +2,21 @@ import React, { use } from 'react';
 import Navbar from '../Component/Navbar';
 import { AuthContext } from '../Provider/AuthContext';
 import { CiStar } from 'react-icons/ci';
-import { useNavigate } from 'react-router';
+import { Navigate, useNavigate } from 'react-router';
+import { TbListDetails } from "react-icons/tb";
 
 const AllGame = () => {
-  const {game}=use(AuthContext);
+
+
+
+
+  
+  const { game, setCurrentGame } = use(AuthContext);
   const navigate=useNavigate();
 
     return (
       <div>
-        <div className="grid grid-cols-3 gap-6 w-11/12  mx-auto my-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-6 w-11/12  mx-auto my-10">
           {game?.map((singleGame) => (
             <div
               key={singleGame.id}
@@ -46,14 +52,20 @@ const AllGame = () => {
                   </button>
                 </div>
               </div>
-              <div className='flex justify-center mt-3'>
-              <button onClick={()=>{
-                navigate(`/allGame/${singleGame.id}`)
-
-              }} className="px-5 w-full mx-3 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-2xl">
-  See Details
-</button>
-
+              <div className="flex justify-center mt-3">
+                <button
+                  onClick={() => {
+                  
+                    navigate(`/allGame/${singleGame.id}`);
+                   
+                  }}
+                  className="flex items-center justify-center gap-2 px-5 w-full mx-3 py-2 rounded-lg text-white font-semibold 
+             bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 
+             hover:from-pink-500 hover:to-purple-500 
+             transition-all duration-300 shadow-lg hover:shadow-2xl"
+                >
+                  See Details <TbListDetails className="text-xl" />
+                </button>
               </div>
             </div>
           ))}

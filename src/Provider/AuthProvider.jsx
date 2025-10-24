@@ -16,6 +16,7 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [currentGame,setCurrentGame]=useState(null)
 
   
   const updateUser = (userData) => {
@@ -86,6 +87,7 @@ const AuthProvider = ({ children }) => {
     setLoading,
     signWithGoogle,
     resetPassword,
+    setCurrentGame,
   };
 
   
