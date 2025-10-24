@@ -5,7 +5,7 @@ import { AuthContext } from '../Provider/AuthContext';
 import { toast } from 'react-toastify';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import Loading from '../Component/Loading';
-import { motion } from 'motion/react';
+import { motion, scale } from 'motion/react';
 motion
 
 const Register = () => {
@@ -19,8 +19,7 @@ const [emialError,setEmailError]=useState("")
 const [pass,setPass]=useState(true)
 const navigate=useNavigate()
 
-// console.log(user)
-// console.log(userRegister);
+
  if(loading){
   return <Loading></Loading>
  }
@@ -28,7 +27,7 @@ const navigate=useNavigate()
 const handleRegister=(e)=>{
   e.preventDefault();
   const form=e.target;
-  // console.log(form);
+  
   const name=form.name.value;
   const photo=form.photo.value;
   const email=form.email.value;
@@ -74,13 +73,8 @@ if(!passReg.test(password)){
 
         <div className=" flex justify-center items-center min-h-screen ">
           <motion.form
-            initial={{ opacity: 0, y: 200 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{
-              type: "spring",
-              stiffness: 120, 
-              damping: 15, 
-            }}
+            initial={{ opacity: 0, x: 200 }}
+            animate={{ opacity: 1, x: 0 }}
             onSubmit={handleRegister}
             className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 "
           >
@@ -89,7 +83,13 @@ if(!passReg.test(password)){
             </p>
             {/*name  */}
             <label className="label">Name</label>
-            <input
+            <motion.input
+              whileHover={{ scale: 1.1, borderColor: "#A78BFA" }}
+              whileFocus={{
+                scale: 1.05,
+                borderColor: "#6366F1",
+                boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+              }}
               type="text"
               className="input"
               name="name"
@@ -98,7 +98,13 @@ if(!passReg.test(password)){
             {/* photo */}
 
             <label className="label">Photo URL</label>
-            <input
+            <motion.input
+              whileHover={{ scale: 1.1, borderColor: "#A78BFA" }}
+              whileFocus={{
+                scale: 1.05,
+                borderColor: "#6366F1",
+                boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+              }}
               type="text"
               className="input"
               name="photo"
@@ -106,7 +112,13 @@ if(!passReg.test(password)){
             />
             {/* email */}
             <label className="label">Email</label>
-            <input
+            <motion.input
+              whileHover={{ scale: 1.1, borderColor: "#A78BFA" }}
+              whileFocus={{
+                scale: 1.05,
+                borderColor: "#6366F1",
+                boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+              }}
               required
               type="email"
               className="input"
@@ -117,7 +129,13 @@ if(!passReg.test(password)){
 
             <label className="label">Password</label>
             <div className="relative">
-              <input
+              <motion.input
+                whileHover={{ scale: 1.1, borderColor: "#A78BFA" }}
+                whileFocus={{
+                  scale: 1.05,
+                  borderColor: "#6366F1",
+                  boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+                }}
                 required
                 name="password"
                 type={pass ? "password" : "text"}
@@ -134,9 +152,15 @@ if(!passReg.test(password)){
 
             <p className="text-red-700">{emialError}</p>
 
-            <button type="submit" className="btn btn-neutral mt-4">
+            <motion.button
+              whileHover={{ scale: 1.1 }} 
+              whileTap={{ scale: 0.95 }} 
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              type="submit"
+              className="bg-gradient-to-r from-cyan-400 via-teal-400 to-blue-400 btn rounded-sm  mt-4"
+            >
               Register
-            </button>
+            </motion.button>
             <p>
               Already have an account? please{" "}
               <Link className="text-blue-500" to="/auth/login">

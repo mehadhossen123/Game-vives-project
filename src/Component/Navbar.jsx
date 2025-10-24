@@ -24,7 +24,7 @@ const Navbar = () => {
      
    <li><NavLink to="/leaderBoard" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>Dashboard</NavLink></li>
       
-     {user? <li><button onClick={handleLogOut}>Logout</button></li>:
+     {user? <li><button className='bg-green-600 border' onClick={handleLogOut}>Logout</button></li>:
        <>
        <li><NavLink to="/auth/login" className={({isActive})=>isActive?"text-green-400 border-b-green-700":""}>Login</NavLink></li>
     
@@ -45,7 +45,7 @@ const Navbar = () => {
   
     return (
       <div className="">
-        <div className="navbar bg-base-100 shadow-sm ">
+        <div className="navbar shadow-sm bg-gradient-to-r from-purple-200 via-pink-200 to-rose-200 text-indigo-700  ">
           <div className="navbar-start">
             <div className="dropdown">
               <div
@@ -67,7 +67,7 @@ const Navbar = () => {
                     strokeWidth="2"
                     d="M4 6h16M4 12h8m-8 6h16"
                   />{" "}
-            </svg>
+                </svg>
               </div>
               <ul
                 tabIndex="-1"

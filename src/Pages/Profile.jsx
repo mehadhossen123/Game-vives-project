@@ -78,6 +78,7 @@ const Profile = () => {
 
           <label className="label">Name</label>
           <input
+          required
             type="text"
             name="name"
             className="input"
@@ -86,18 +87,21 @@ const Profile = () => {
 
           <label className="label">Photo URL</label>
           <input
+          required
             type="text"
             name="photo"
             className="input"
             placeholder="Enter your photo url"
           />
 
-          <button
+          <motion.button
+           whileHover={{scale:1.1}}
+           whileFocus={{scale:0.90}}
             type="submit"
             className="px-6 py-2 text-xl cursor-pointer font-bold text-white rounded-lg bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 hover:from-pink-500 hover:to-purple-500 transition-all duration-300"
           >
             Update
-          </button>
+          </motion.button>
         </div>
       </motion.form>
     </motion.div>

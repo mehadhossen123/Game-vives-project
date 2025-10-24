@@ -81,7 +81,13 @@ useEffect(() => {
           </p>
 
           <label className="label">Email</label>
-          <input
+          <motion.input
+            whileHover={{ scale: 1.1, borderColor: "#A78BFA" }}
+            whileFocus={{
+              scale: 1.05,
+              borderColor: "#6366F1",
+              boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+            }}
             name="email"
             type="email"
             className="input"
@@ -91,7 +97,13 @@ useEffect(() => {
 
           <label className="label">Password</label>
           <div className="relative">
-            <input
+            <motion.input
+              whileHover={{ scale: 1.1, borderColor: "#A78BFA" }}
+              whileFocus={{
+                scale: 1.05,
+                borderColor: "#6366F1",
+                boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+              }}
               name="password"
               type={passVisible ? "text" : "password"}
               className="input"
@@ -114,10 +126,11 @@ useEffect(() => {
           </p>
 
           <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
             type="submit"
-            className="w-full px-6 py-2 mt-2 rounded-lg text-white font-semibold bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-cyan-400 hover:to-blue-600 transition-all duration-300"
+            className="w-full cursor-pointer px-6 py-2 mt-2 rounded-lg text-white font-semibold bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-cyan-400 hover:to-blue-600 transition-all duration-300"
           >
             Login
           </motion.button>
